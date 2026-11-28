@@ -41,15 +41,42 @@ class SaleController extends BaseController
     // READ: List all recorded sales
     public function index()
     {
+        $db = Database::connect();
+        $todayStart = date('Y-m-d 00:00:00');
+        $tomorrowStart = date('Y-m-d 00:00:00', strtotime('+1 day'));
+        $recentStart = date('Y-m-d 00:00:00', strtotime('-6 days'));
+
+        $todaySummary = $db->table('sales')
+            ->select('COUNT(*) AS order_count, COALESCE(SUM(total_price), 0) AS revenue', false)
+            ->where('created_at >=', $todayStart)
+            ->where('created_at <', $tomorrowStart)
+            ->get()
+            ->getRowArray() ?? [];
+
+        $recentOrders = $db->table('sales')
+            ->where('created_at >=', $recentStart)
+            ->countAllResults();
+
+        $lowStockProducts = $db->table('products')
+            ->where('stock_quantity >', 0)
+            ->where('stock_quantity <=', 5)
+            ->countAllResults();
+
         $sales = $this->saleModel
-            ->select('sales.*, customers.full_name AS customer_name, products.name AS product_name')
+            ->select('sales.*, customers.full_name AS customer_name, products.name AS product_name,
+                        users.full_name AS staff_name')
             ->join('customers', 'customers.id = sales.customer_id', 'left')
             ->join('products', 'products.id = sales.product_id', 'left')
+            ->join('users', 'users.id = sales.sold_by', 'left')
             ->orderBy('sales.id', 'DESC')
             ->findAll();
 
         return view('sales/index', [
-            'sales' => $sales,
+            'sales'            => $sales,
+            'todayRevenue'     => (float) ($todaySummary['revenue'] ?? 0),
+            'ordersToday'      => (int) ($todaySummary['order_count'] ?? 0),
+            'lowStockProducts' => $lowStockProducts,
+            'recentOrders'     => $recentOrders,
         ]);
     }
 

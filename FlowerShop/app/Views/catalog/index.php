@@ -19,8 +19,8 @@ $hasNoteOption = old('has_flower_note') !== null
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: #f4f7f6;
-        border: 1px solid #cfd8de;
+        background: var(--brand-pale-blue);
+        border: 1px solid var(--brand-light-blue);
         color: #2c3e50;
         padding: 8px 14px;
         border-radius: 5px;
@@ -31,13 +31,13 @@ $hasNoteOption = old('has_flower_note') !== null
         transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
     .cart-status:hover {
-        background: #2c3e50;
-        border-color: #2c3e50;
-        color: #1abc9c;
+        background: var(--brand-soft-blue);
+        border-color: var(--brand-blue);
+        color: #1e293b;
     }
     .cart-count-pill {
-        background: #16a085;
-        color: #ffffff;
+        background: var(--brand-blue);
+        color: #102a43;
         padding: 2px 8px;
         border-radius: 999px;
         font-size: 12px;
@@ -110,8 +110,8 @@ $hasNoteOption = old('has_flower_note') !== null
         gap: 10px;
     }
     .btn-save-options {
-        background: #2c3e50;
-        color: #ffffff;
+        background: var(--brand-blue);
+        color: #102a43;
         border: none;
         border-radius: 5px;
         padding: 8px 14px;
@@ -121,7 +121,7 @@ $hasNoteOption = old('has_flower_note') !== null
         transition: background-color 0.15s ease;
     }
     .btn-save-options:hover {
-        background: #16a085;
+        background: var(--brand-sky);
     }
     .option-hint {
         font-size: 12px;
@@ -134,6 +134,44 @@ $hasNoteOption = old('has_flower_note') !== null
         grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
         gap: 18px;
     }
+    .catalog-controls {
+        display: grid;
+        grid-template-columns: minmax(220px, 1.5fr) repeat(2, minmax(160px, 1fr));
+        gap: 12px;
+        margin: 0 0 10px;
+    }
+    .catalog-control {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        color: #2c3e50;
+        font-size: 13px;
+        font-weight: 700;
+    }
+    .catalog-control input,
+    .catalog-control select {
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 10px;
+        border: 1px solid var(--brand-light-blue);
+        border-radius: 6px;
+        background: #ffffff;
+        color: #1e293b;
+        font: inherit;
+        font-weight: 400;
+    }
+    .catalog-control input:focus,
+    .catalog-control select:focus {
+        outline: none;
+        border-color: var(--brand-blue);
+        box-shadow: 0 0 0 3px rgba(28, 143, 247, 0.15);
+    }
+    .catalog-results {
+        min-height: 20px;
+        margin: 0 0 14px;
+        color: #475569;
+        font-size: 13px;
+    }
     .product-card {
         background: #ffffff;
         border-radius: 8px;
@@ -142,6 +180,15 @@ $hasNoteOption = old('has_flower_note') !== null
         overflow: hidden;
         display: flex;
         flex-direction: column;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+    .product-card[hidden] {
+        display: none;
+    }
+    .product-card:hover,
+    .product-card:focus-within {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(44, 62, 80, 0.12);
     }
     .product-thumb {
         width: 100%;
@@ -149,6 +196,10 @@ $hasNoteOption = old('has_flower_note') !== null
         object-fit: cover;
         background: #eef2f4;
         border-bottom: 1px solid #e3e8ec;
+        transition: transform 250ms ease;
+    }
+    .product-card:hover .product-thumb {
+        transform: scale(1.035);
     }
     .product-body {
         padding: 15px 16px;
@@ -171,7 +222,7 @@ $hasNoteOption = old('has_flower_note') !== null
     .product-price {
         font-size: 16px;
         font-weight: bold;
-        color: #16a085;
+        color: #2c3e50;
     }
     .stock-qty {
         font-size: 13px;
@@ -212,8 +263,8 @@ $hasNoteOption = old('has_flower_note') !== null
         transition: background-color 0.15s ease, color 0.15s ease;
     }
     .qty-btn:hover:not(:disabled) {
-        background: #2c3e50;
-        color: #1abc9c;
+        background: var(--brand-sky);
+        color: #1e293b;
     }
     .qty-btn:disabled {
         opacity: 0.45;
@@ -240,8 +291,8 @@ $hasNoteOption = old('has_flower_note') !== null
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: #1c8ff7;
-        color: #ffffff;
+        background: var(--brand-blue);
+        color: #102a43;
         padding: 9px 14px;
         border-radius: 5px;
         font-weight: bold;
@@ -251,7 +302,7 @@ $hasNoteOption = old('has_flower_note') !== null
         transition: background-color 0.15s ease;
     }
     .btn-cart:hover:not(:disabled) {
-        background: #12876f;
+        background: var(--brand-sky);
     }
     .btn-cart:disabled {
         background: #94a3b8;
@@ -263,6 +314,42 @@ $hasNoteOption = old('has_flower_note') !== null
         color: #475569;
         font-size: 14px;
     }
+    .cart-toast {
+        position: fixed;
+        z-index: 1000;
+        right: 24px;
+        bottom: 24px;
+        max-width: min(420px, calc(100vw - 32px));
+        padding: 14px 18px;
+        border: 1px solid var(--brand-light-blue);
+        border-radius: 8px;
+        background: var(--brand-pale-blue);
+        color: #1e293b;
+        box-shadow: 0 8px 24px rgba(44, 62, 80, 0.18);
+        animation: toast-appear 180ms ease-out both;
+    }
+    .cart-toast.is-error {
+        border-color: #b91c1c;
+        background: #fef2f2;
+        color: #7f1d1d;
+    }
+    @keyframes toast-appear {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 700px) {
+        .catalog-controls {
+            grid-template-columns: 1fr;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .product-card,
+        .product-thumb,
+        .cart-toast {
+            animation: none;
+            transition: none;
+        }
+    }
 </style>
 
 <div class="card">
@@ -270,7 +357,7 @@ $hasNoteOption = old('has_flower_note') !== null
         <div class="header-left">
             <h1>Catalog</h1>
         </div>
-        <a href="<?= base_url('/cart') ?>" class="cart-status">
+        <a href="<?= site_url('/cart') ?>" class="cart-status">
             <span>View Cart</span>
             <span class="cart-count-pill" id="header-cart-count"><?= (int) $cartCount ?></span>
         </a>
@@ -287,7 +374,7 @@ $hasNoteOption = old('has_flower_note') !== null
     <!-- Customer Order Preferences: Payment Method & Optional Flower Note -->
     <section class="catalog-order-panel" aria-label="Order Preferences">
         <h2>Order Options</h2>
-        <form action="<?= base_url('/cart/options') ?>" method="post" id="catalog-options-form">
+        <form action="<?= site_url('/cart/options') ?>" method="post" id="catalog-options-form">
             <?= csrf_field() ?>
 
             <div class="order-options-grid">
@@ -335,18 +422,48 @@ $hasNoteOption = old('has_flower_note') !== null
     </section>
 
     <?php if (!empty($products)): ?>
+        <div class="catalog-controls" aria-label="Filter and sort flowers">
+            <label class="catalog-control" for="product-search">
+                Search flowers
+                <input id="product-search" type="search" placeholder="Search by name..." autocomplete="off">
+            </label>
+            <label class="catalog-control" for="stock-filter">
+                Availability
+                <select id="stock-filter">
+                    <option value="all">All flowers</option>
+                    <option value="in-stock">In stock</option>
+                    <option value="low-stock">Low stock (5 or fewer)</option>
+                    <option value="out-of-stock">Out of stock</option>
+                </select>
+            </label>
+            <label class="catalog-control" for="product-sort">
+                Sort by
+                <select id="product-sort">
+                    <option value="featured">Featured</option>
+                    <option value="name">Name (A to Z)</option>
+                    <option value="price-low">Price (low to high)</option>
+                    <option value="price-high">Price (high to low)</option>
+                </select>
+            </label>
+        </div>
+        <p id="catalog-results" class="catalog-results" aria-live="polite"></p>
         <div class="product-grid">
             <?php foreach ($products as $product): ?>
                 <?php
                 $productId = (int) ($product['id'] ?? 0);
                 $imgSrc = $product['image_url']
                     ?? (!empty($product['image'])
-                        ? base_url('uploads/products/' . $product['image'])
-                        : base_url('uploads/products/default-product.png'));
+                        ? site_url('uploads/products/' . $product['image'])
+                        : site_url('uploads/products/default-product.png'));
                 $stockQty = max(0, (int) ($product['stock_quantity'] ?? 0));
                 $isAvailable = $stockQty > 0;
                 ?>
-                <article class="product-card">
+                <article
+                    class="product-card"
+                    id="product-<?= $productId ?>"
+                    data-price="<?= esc((string) ($product['price'] ?? 0), 'attr') ?>"
+                    data-stock="<?= $stockQty ?>"
+                >
                     <img
                         src="<?= esc($imgSrc) ?>"
                         alt="<?= esc($product['name'] ?? 'Product') ?>"
@@ -360,7 +477,7 @@ $hasNoteOption = old('has_flower_note') !== null
                             <span class="stock-qty">Qty: <?= $stockQty ?></span>
                         </div>
 
-                        <form action="<?= base_url('/cart/add') ?>" method="post" class="cart-form">
+                        <form action="<?= site_url('/cart/add') ?>" method="post" class="cart-form">
                             <?= csrf_field() ?>
                             <input type="hidden" name="product_id" value="<?= $productId ?>">
                             <input type="hidden" name="payment_method" class="sync-payment-input" value="<?= esc($selectedPayment) ?>">
@@ -405,12 +522,15 @@ $hasNoteOption = old('has_flower_note') !== null
                 </article>
             <?php endforeach; ?>
         </div>
+        <p id="filter-empty-state" class="empty-state" hidden>No flowers match those filters.</p>
     <?php else: ?>
         <div class="empty-state">
             <p>No products are available in the catalog yet.</p>
         </div>
     <?php endif; ?>
 </div>
+
+<div id="cart-toast" class="cart-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
     </div>
 
@@ -496,6 +616,134 @@ $hasNoteOption = old('has_flower_note') !== null
 
             syncQuantity(qtyInput.value);
         });
+
+        (function () {
+            const searchInput = document.getElementById('product-search');
+            const stockFilter = document.getElementById('stock-filter');
+            const sortSelect = document.getElementById('product-sort');
+            const productGrid = document.querySelector('.product-grid');
+            const resultsLabel = document.getElementById('catalog-results');
+            const emptyState = document.getElementById('filter-empty-state');
+
+            if (!searchInput || !stockFilter || !sortSelect || !productGrid) {
+                return;
+            }
+
+            const cards = Array.from(productGrid.querySelectorAll('.product-card'));
+            const originalOrder = new Map(cards.map(function (card, index) {
+                return [card, index];
+            }));
+
+            function applyCatalogFilters() {
+                const searchTerm = searchInput.value.trim().toLocaleLowerCase();
+                const availability = stockFilter.value;
+                const sortBy = sortSelect.value;
+                const sortedCards = cards.slice().sort(function (left, right) {
+                    if (sortBy === 'name') {
+                        const leftName = left.querySelector('.product-title').textContent.trim();
+                        const rightName = right.querySelector('.product-title').textContent.trim();
+                        return leftName.localeCompare(rightName);
+                    }
+
+                    if (sortBy === 'price-low' || sortBy === 'price-high') {
+                        const difference = Number(left.dataset.price) - Number(right.dataset.price);
+                        return sortBy === 'price-low' ? difference : -difference;
+                    }
+
+                    return originalOrder.get(left) - originalOrder.get(right);
+                });
+                let visibleCount = 0;
+
+                sortedCards.forEach(function (card) {
+                    const name = card.querySelector('.product-title').textContent.toLocaleLowerCase();
+                    const stock = Number(card.dataset.stock);
+                    const matchesSearch = name.includes(searchTerm);
+                    const matchesAvailability = availability === 'all'
+                        || (availability === 'in-stock' && stock > 0)
+                        || (availability === 'low-stock' && stock > 0 && stock <= 5)
+                        || (availability === 'out-of-stock' && stock <= 0);
+
+                    card.hidden = !(matchesSearch && matchesAvailability);
+                    if (!card.hidden) {
+                        visibleCount++;
+                    }
+                    productGrid.appendChild(card);
+                });
+
+                resultsLabel.textContent = 'Showing ' + visibleCount + ' of ' + cards.length + ' flowers';
+                emptyState.hidden = visibleCount > 0;
+            }
+
+            searchInput.addEventListener('input', applyCatalogFilters);
+            stockFilter.addEventListener('change', applyCatalogFilters);
+            sortSelect.addEventListener('change', applyCatalogFilters);
+            applyCatalogFilters();
+        })();
+
+        (function () {
+            const toast = document.getElementById('cart-toast');
+            const cartCount = document.getElementById('header-cart-count');
+            const csrfFieldName = <?= json_encode(csrf_token()) ?>;
+            let toastTimer;
+
+            function showToast(message, isError) {
+                toast.textContent = message;
+                toast.classList.toggle('is-error', isError);
+                toast.hidden = false;
+                window.clearTimeout(toastTimer);
+                toastTimer = window.setTimeout(function () {
+                    toast.hidden = true;
+                }, isError ? 5000 : 3000);
+            }
+
+            document.querySelectorAll('.cart-form').forEach(function (form) {
+                form.addEventListener('submit', async function (event) {
+                    event.preventDefault();
+                    const submitButton = form.querySelector('button[type="submit"]');
+                    const originalLabel = submitButton.textContent.trim();
+                    submitButton.disabled = true;
+                    submitButton.textContent = 'Adding...';
+
+                    try {
+                        const response = await fetch(form.action, {
+                            method: 'POST',
+                            body: new FormData(form),
+                            credentials: 'same-origin',
+                            headers: {
+                                'X-Requested-With': 'XMLHttpRequest',
+                                'Accept': 'application/json'
+                            }
+                        });
+                        const result = await response.json();
+
+                        if (result.csrfHash) {
+                            document.querySelectorAll('input[name]').forEach(function (input) {
+                                if (input.name === csrfFieldName) {
+                                    input.value = result.csrfHash;
+                                }
+                            });
+                        }
+
+                        if (!response.ok || !result.success) {
+                            showToast(result.message || 'Could not add this flower to your cart.', true);
+                            return;
+                        }
+
+                        if (cartCount && Number.isFinite(Number(result.cartCount))) {
+                            cartCount.textContent = result.cartCount;
+                        }
+                        showToast(result.message, false);
+                    } catch (error) {
+                        console.error('Add to cart request failed:', error);
+                        showToast('Could not add this flower. Please try again.', true);
+                    } finally {
+                        submitButton.disabled = false;
+                        submitButton.textContent = originalLabel;
+                    }
+                });
+            });
+        })();
     </script>
+<?= view('partials/footer') ?>
 </body>
 </html>

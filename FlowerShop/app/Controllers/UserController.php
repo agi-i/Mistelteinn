@@ -17,15 +17,15 @@ class UserController extends BaseController
     private function prepareAvatar(?string $filename): string
     {
         if (empty($filename)) {
-            return base_url('uploads/avatars/default-avatar.png');
+            return site_url('uploads/avatars/default-avatar.png');
         }
 
         $fullPath = FCPATH . 'uploads/avatars/' . $filename;
         if (!is_file($fullPath)) {
-            return base_url('uploads/avatars/default-avatar.png');
+            return site_url('uploads/avatars/default-avatar.png');
         }
 
-        return base_url('uploads/avatars/' . $filename);
+        return site_url('uploads/avatars/' . $filename);
     }
 
     // Handle avatar file upload into public/uploads/avatars/

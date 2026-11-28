@@ -50,9 +50,9 @@ $pageTitle = ($isEdit ? 'Edit User' : 'Add User') . ' - Mistelteinn';
     input[type="password"]:focus,
     select:focus {
         outline: none;
-        border-color: #1abc9c;
+        border-color: var(--brand-blue);
         background: #ffffff;
-        box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.15);
+        box-shadow: 0 0 0 3px rgba(28, 143, 247, 0.15);
     }
     .preview-box {
         margin-bottom: 10px;
@@ -97,7 +97,7 @@ $pageTitle = ($isEdit ? 'Edit User' : 'Add User') . ' - Mistelteinn';
         </div>
     <?php endif; ?>
 
-    <form action="<?= $isEdit ? base_url('/users/' . esc($user['id'])) : base_url('/users') ?>" method="post" enctype="multipart/form-data">
+    <form action="<?= $isEdit ? site_url('/users/' . esc($user['id'])) : site_url('/users') ?>" method="post" enctype="multipart/form-data">
         <?= csrf_field() ?>
         <?php if ($isEdit): ?>
             <input type="hidden" name="_method" value="PUT">
@@ -175,11 +175,12 @@ $pageTitle = ($isEdit ? 'Edit User' : 'Add User') . ' - Mistelteinn';
             <button type="submit" class="btn btn-accent">
                 <?= $isEdit ? 'Update User' : 'Save User' ?>
             </button>
-            <a href="<?= base_url('/users') ?>" class="btn btn-light">Cancel</a>
+            <a href="<?= site_url('/users') ?>" class="btn btn-light">Cancel</a>
         </div>
     </form>
 </div>
 
     </div>
+<?= view('partials/footer') ?>
 </body>
 </html>

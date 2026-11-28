@@ -6,7 +6,7 @@
             <h1>Customer Accounts</h1>
         </div>
         <div class="btn-group">
-            <a href="<?= base_url('/customers/new') ?>" class="btn btn-accent">+ Add Customer</a>
+            <a href="<?= site_url('/customers/new') ?>" class="btn btn-accent">+ Add Customer</a>
         </div>
     </div>
 
@@ -39,7 +39,7 @@
                             <td><?= esc($customer['created_at'] ?? '—') ?></td>
                             <td>
                                 <div class="btn-group">
-                                    <a href="<?= base_url('/customers/edit/' . esc($customer['id'])) ?>" class="btn">Edit</a>
+                                    <a href="<?= site_url('/customers/edit/' . esc($customer['id'])) ?>" class="btn">Edit</a>
                                 </div>
                             </td>
                         </tr>
@@ -55,5 +55,6 @@
 </div>
 
     </div>
+<?= view('partials/footer') ?>
 </body>
 </html>

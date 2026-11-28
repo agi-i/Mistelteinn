@@ -20,7 +20,7 @@ $hasNoteOption = old('has_flower_note') !== null
         object-fit: cover;
         border-radius: 6px;
         border: 1px solid #d5dce0;
-        background: #f4f7f6;
+        background: var(--brand-pale-blue);
     }
     .qty-inline-form {
         display: inline-flex;
@@ -105,7 +105,7 @@ $hasNoteOption = old('has_flower_note') !== null
         color: #2c3e50;
     }
     .total-amount {
-        color: #16a085;
+        color: var(--brand-blue);
         font-size: 22px;
         margin-left: 6px;
     }
@@ -124,9 +124,9 @@ $hasNoteOption = old('has_flower_note') !== null
     <div class="page-header">
         <h1>Shopping Cart</h1>
         <div class="btn-group">
-            <a href="<?= base_url('/catalog') ?>" class="btn btn-light">Continue Shopping</a>
+            <a href="<?= site_url('/catalog') ?>" class="btn btn-light">Continue Shopping</a>
             <?php if (!empty($items)): ?>
-                <form action="<?= base_url('/cart/clear') ?>" method="post" style="margin:0;">
+                <form action="<?= site_url('/cart/clear') ?>" method="post" style="margin:0;">
                     <?= csrf_field() ?>
                     <button type="submit" class="btn btn-danger">Clear Cart</button>
                 </form>
@@ -165,7 +165,7 @@ $hasNoteOption = old('has_flower_note') !== null
                             </td>
                             <td><?= number_format((float) $item['price'], 2) ?></td>
                             <td>
-                                <form action="<?= base_url('/cart/update') ?>" method="post" class="qty-inline-form">
+                                <form action="<?= site_url('/cart/update') ?>" method="post" class="qty-inline-form">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="product_id" value="<?= (int) $item['id'] ?>">
                                     <input
@@ -181,7 +181,7 @@ $hasNoteOption = old('has_flower_note') !== null
                             </td>
                             <td><strong><?= number_format((float) $item['line_total'], 2) ?></strong></td>
                             <td>
-                                <form action="<?= base_url('/cart/remove') ?>" method="post" style="margin:0;">
+                                <form action="<?= site_url('/cart/remove') ?>" method="post" style="margin:0;">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="product_id" value="<?= (int) $item['id'] ?>">
                                     <button type="submit" class="btn btn-danger">Remove</button>
@@ -193,7 +193,7 @@ $hasNoteOption = old('has_flower_note') !== null
             </table>
         </div>
 
-        <form action="<?= base_url('/checkout') ?>" method="post" id="cart-checkout-form" style="margin:0;">
+        <form action="<?= site_url('/checkout') ?>" method="post" id="cart-checkout-form" style="margin:0;">
             <?= csrf_field() ?>
 
             <div class="checkout-panel">
@@ -244,7 +244,7 @@ $hasNoteOption = old('has_flower_note') !== null
     <?php else: ?>
         <div class="empty-state">
             <p>Your cart is currently empty.</p>
-            <a href="<?= base_url('/catalog') ?>" class="btn btn-accent">Go to Catalog</a>
+            <a href="<?= site_url('/catalog') ?>" class="btn btn-accent">Go to Catalog</a>
         </div>
     <?php endif; ?>
 </div>
@@ -270,5 +270,6 @@ $hasNoteOption = old('has_flower_note') !== null
             syncNoteVisibility();
         })();
     </script>
+<?= view('partials/footer') ?>
 </body>
 </html>

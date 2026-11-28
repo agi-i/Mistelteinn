@@ -6,7 +6,7 @@
             <h1>Sale #<?= (int) ($sale['id'] ?? 0) ?></h1>
         </div>
         <div class="btn-group">
-            <a href="<?= base_url('/sales') ?>" class="btn">Back to Sales</a>
+            <a href="<?= site_url('/sales') ?>" class="btn">Back to Sales</a>
         </div>
     </div>
 
@@ -58,5 +58,6 @@
 </div>
 
     </div>
+<?= view('partials/footer') ?>
 </body>
 </html>

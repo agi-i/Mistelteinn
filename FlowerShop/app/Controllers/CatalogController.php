@@ -39,16 +39,33 @@ class CatalogController extends BaseController
     {
         $productId = (int) $this->request->getPost('product_id');
         $quantity  = (int) $this->request->getPost('quantity');
+        $isAjax    = $this->request->isAJAX();
 
         $productModel = new ProductModel();
         $product = $productModel->find($productId);
 
         if (!$product) {
+            if ($isAjax) {
+                return $this->response->setStatusCode(404)->setJSON([
+                    'success'  => false,
+                    'message'  => 'Product not found.',
+                    'csrfHash' => csrf_hash(),
+                ]);
+            }
+
             return redirect()->to('/catalog')->with('error', 'Product not found.');
         }
 
         $stockQty = (int) ($product['stock_quantity'] ?? 0);
         if ($stockQty <= 0 || $quantity < 1) {
+            if ($isAjax) {
+                return $this->response->setStatusCode(422)->setJSON([
+                    'success'  => false,
+                    'message'  => 'Invalid quantity or product is out of stock.',
+                    'csrfHash' => csrf_hash(),
+                ]);
+            }
+
             return redirect()->to('/catalog')->with('error', 'Invalid quantity or product is out of stock.');
         }
 
@@ -80,7 +97,23 @@ class CatalogController extends BaseController
 
         session()->set('cart', $cart);
 
-        return redirect()->to('/catalog')->with('message', 'Added "' . $product['name'] . '" (' . $quantity . ') to cart.');
+        $message = 'Added "' . $product['name'] . '" (' . $quantity . ') to cart.';
+
+        if ($isAjax) {
+            $cartCount = 0;
+            foreach ($cart as $item) {
+                $cartCount += (int) ($item['quantity'] ?? 0);
+            }
+
+            return $this->response->setJSON([
+                'success'  => true,
+                'message'  => $message,
+                'cartCount' => $cartCount,
+                'csrfHash' => csrf_hash(),
+            ]);
+        }
+
+        return redirect()->to('/catalog')->with('message', $message);
     }
 
     public function cart()
@@ -97,10 +130,14 @@ class CatalogController extends BaseController
             }
 
             $maxStock = max(0, (int) ($product['stock_quantity'] ?? 0));
-            $qty = min(max(1, (int) ($item['quantity'] ?? 1)), max(1, $maxStock));
+            if ($maxStock <= 0) {
+                continue;
+            }
+
+            $qty = min(max(1, (int) ($item['quantity'] ?? 1)), $maxStock);
             $price = (float) ($product['price'] ?? $item['price'] ?? 0);
-            $lineTotal = $price * $qty;
-            $subtotal += $lineTotal;
+            $lineTotal = round($price * $qty, 2);
+            $subtotal = round($subtotal + $lineTotal, 2);
 
             $items[] = [
                 'id'         => (int) $product['id'],
@@ -315,9 +352,9 @@ class CatalogController extends BaseController
     private function resolveProductImage(?string $filename): string
     {
         if (!empty($filename) && is_file(FCPATH . 'uploads/products/' . $filename)) {
-            return base_url('uploads/products/' . $filename);
+            return site_url('uploads/products/' . $filename);
         }
 
-        return base_url('uploads/products/default-product.png');
+        return site_url('uploads/products/default-product.png');
     }
 }

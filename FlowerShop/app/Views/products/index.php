@@ -6,7 +6,7 @@
             <h1>Products</h1>
         </div>
         <div class="btn-group">
-            <a href="<?= base_url('/products/new') ?>" class="btn btn-accent">+ Add Product</a>
+            <a href="<?= site_url('/products/new') ?>" class="btn btn-accent">+ Add Product</a>
         </div>
     </div>
 
@@ -35,8 +35,8 @@
                         <?php
                         $imgSrc = $product['image_url']
                             ?? (!empty($product['image'])
-                                ? base_url('uploads/products/' . $product['image'])
-                                : base_url('uploads/products/default-product.png'));
+                                ? site_url('uploads/products/' . $product['image'])
+                                : site_url('uploads/products/default-product.png'));
                         $stockQty = (int) ($product['stock_quantity'] ?? 0);
                         ?>
                         <tr>
@@ -50,8 +50,8 @@
                             </td>
                             <td>
                                 <div class="btn-group">
-                                    <a href="<?= base_url('/products/' . esc($product['id']) . '/edit') ?>" class="btn">Edit</a>
-                                    <form action="<?= base_url('/products/' . esc($product['id'])) ?>" method="post" onsubmit="return confirm('Delete this product?');" style="margin:0;">
+                                    <a href="<?= site_url('/products/' . esc($product['id']) . '/edit') ?>" class="btn">Edit</a>
+                                    <form action="<?= site_url('/products/' . esc($product['id'])) ?>" method="post" onsubmit="return confirm('Delete this product?');" style="margin:0;">
                                         <?= csrf_field() ?>
                                         <input type="hidden" name="_method" value="DELETE">
                                         <button type="submit" class="btn btn-danger">Delete</button>
@@ -71,5 +71,6 @@
 </div>
 
     </div>
+<?= view('partials/footer') ?>
 </body>
 </html>

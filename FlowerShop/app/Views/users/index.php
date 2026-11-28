@@ -48,7 +48,7 @@
             <h1>User Accounts</h1>
         </div>
         <div class="btn-group">
-            <a href="<?= base_url('/users/new') ?>" class="btn btn-accent">+ Add User</a>
+            <a href="<?= site_url('/users/new') ?>" class="btn btn-accent">+ Add User</a>
         </div>
     </div>
 
@@ -81,8 +81,8 @@
                         $labelName = $displayName !== '' ? $displayName : ($username !== '' ? $username : 'this user');
                         $avatarSrc = $user['avatar_url']
                             ?? (!empty($user['avatar'])
-                            ? base_url('uploads/avatars/' . $user['avatar'])
-                            : base_url('uploads/avatars/default-avatar.png'));
+                            ? site_url('uploads/avatars/' . $user['avatar'])
+                            : site_url('uploads/avatars/default-avatar.png'));
                         ?>
                         <tr>
                             <td class="col-avatar">
@@ -94,9 +94,9 @@
                             <td><span class="badge"><?= esc(ucfirst($user['role'] ?? 'Staff')) ?></span></td>
                             <td>
                                 <div class="btn-group">
-                                    <a href="<?= base_url('/users/edit/' . esc($user['id'])) ?>" class="btn">Edit</a>
+                                    <a href="<?= site_url('/users/edit/' . esc($user['id'])) ?>" class="btn">Edit</a>
                                     <form
-                                        action="<?= base_url('/users/delete/' . esc($user['id'])) ?>"
+                                        action="<?= site_url('/users/delete/' . esc($user['id'])) ?>"
                                         method="post"
                                         class="inline-delete-form"
                                         onsubmit="return confirm('Delete user &quot;<?= esc($labelName, 'js') ?>&quot;?');"
@@ -119,5 +119,6 @@
 </div>
 
     </div>
+<?= view('partials/footer') ?>
 </body>
 </html>

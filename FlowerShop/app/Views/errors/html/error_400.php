@@ -17,7 +17,7 @@
         }
         body {
             height: 100%;
-            background: #fafafa;
+            background: #cfe2f3;
             font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
             color: #777;
             font-weight: 300;
@@ -36,7 +36,7 @@
             padding: 2rem;
             background: #fff;
             text-align: center;
-            border: 1px solid #efefef;
+            border: 1px solid #8bbdeb;
             border-radius: 0.5rem;
             position: relative;
         }
@@ -45,8 +45,8 @@
             margin-top: 1.5rem;
         }
         code {
-            background: #fafafa;
-            border: 1px solid #efefef;
+            background: #cfe2f3;
+            border: 1px solid #8bbdeb;
             padding: 0.5rem 1rem;
             border-radius: 5px;
             display: block;
@@ -56,7 +56,7 @@
         }
         .footer {
             margin-top: 2rem;
-            border-top: 1px solid #efefef;
+            border-top: 1px solid #8bbdeb;
             padding: 1em 2em 0 2em;
             font-size: 85%;
             color: #999;
@@ -64,7 +64,7 @@
         a:active,
         a:link,
         a:visited {
-            color: #dd4814;
+            color: #1c8ff7;
         }
     </style>
 </head>

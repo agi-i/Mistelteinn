@@ -6,7 +6,7 @@
             <h1>Customer Accounts</h1>
         </div>
         <div class="btn-group">
-            <a href="<?= base_url('/customers/new') ?>" class="btn btn-accent">+ Add Customer</a>
+            <a href="<?= site_url('/customers/new') ?>" class="btn btn-accent">+ Add Customer</a>
         </div>
     </div>
 
@@ -43,9 +43,9 @@
                             <td><?= esc($customer['created_at'] ?? '—') ?></td>
                             <td>
                                 <div class="btn-group">
-                                    <a href="<?= base_url('/customers/edit/' . $customerId) ?>" class="btn">Edit</a>
+                                    <a href="<?= site_url('/customers/edit/' . $customerId) ?>" class="btn">Edit</a>
                                     <form
-                                        action="<?= base_url('/customers/delete/' . $customerId) ?>"
+                                        action="<?= site_url('/customers/delete/' . $customerId) ?>"
                                         method="post"
                                         style="display: inline;"
                                         onsubmit="return confirm('Delete <?= esc(addslashes($customerName), 'js') ?>?');"
@@ -68,5 +68,6 @@
 </div>
 
     </div>
+<?= view('partials/footer') ?>
 </body>
 </html>

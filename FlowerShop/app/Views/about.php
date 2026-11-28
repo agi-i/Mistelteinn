@@ -48,8 +48,8 @@
 
     /* Dedicated Owner Area & Wide Split Card */
     .owner-area {
-        background: #cfe2f3;
-        border: 1px solid #cfe2f3;
+        background: var(--brand-pale-blue);
+        border: 1px solid var(--brand-light-blue);
         border-radius: 12px;
         padding: 22px 24px;
     }
@@ -61,7 +61,7 @@
         border-radius: 12px;
         padding: 22px 28px;
         background: #ffffff;
-        box-shadow: 0 6px 16px rgba(22, 160, 133, 0.12);
+        box-shadow: 0 6px 16px rgba(28, 143, 247, 0.12);
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -79,7 +79,7 @@
         height: 140px;
         border-radius: 10px;
         object-fit: cover;
-        border: 2px solid #1c8ff7;
+        border: 2px solid var(--brand-blue);
         background: #f1f5f9;
         display: block;
     }
@@ -87,14 +87,14 @@
         width: 140px;
         height: 140px;
         border-radius: 10px;
-        background: #0f766e;
-        color: #ffffff;
+        background: var(--brand-sky);
+        color: #1e293b;
         font-weight: bold;
         font-size: 38px;
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 2px solid #16a085;
+        border: 2px solid var(--brand-blue);
     }
     .owner-details {
         flex: 1 1 auto;
@@ -109,8 +109,8 @@
         font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: #0f766e;
-        background: #ccfbf1;
+        color: #2c3e50;
+        background: var(--brand-pale-blue);
         padding: 4px 10px;
         border-radius: 999px;
     }
@@ -168,21 +168,21 @@
         height: 84px;
         border-radius: 50%;
         object-fit: cover;
-        border: 3px solid #1c8ff7;
+        border: 3px solid var(--brand-blue);
         background: #f1f5f9;
     }
     .staff-avatar-fallback {
         width: 84px;
         height: 84px;
         border-radius: 50%;
-        background: #16a085;
-        color: #ffffff;
+        background: var(--brand-sky);
+        color: #1e293b;
         font-weight: bold;
         font-size: 26px;
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 3px solid #0f766e;
+        border: 3px solid var(--brand-blue);
     }
     .staff-name {
         margin: 0;
@@ -202,7 +202,7 @@
     <div class="page-header">
         <h1>About Mistelteinn</h1>
         <div class="btn-group">
-            <a href="<?= base_url('/catalog') ?>" class="btn btn-accent">Browse Catalog</a>
+            <a href="<?= site_url('/catalog') ?>" class="btn btn-accent">Browse Catalog</a>
         </div>
     </div>
 
@@ -269,5 +269,6 @@
 </div>
 
     </div>
+<?= view('partials/footer') ?>
 </body>
 </html>

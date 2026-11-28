@@ -31,8 +31,8 @@
     .form-control:focus,
     .form-textarea:focus {
         outline: none;
-        border-color: #16a085;
-        box-shadow: 0 0 0 3px rgba(22, 160, 133, 0.12);
+        border-color: var(--brand-blue);
+        box-shadow: 0 0 0 3px rgba(28, 143, 247, 0.12);
     }
     .form-textarea {
         resize: vertical;
@@ -73,7 +73,7 @@
     .checkbox-row input[type="checkbox"] {
         width: 16px;
         height: 16px;
-        accent-color: #16a085;
+        accent-color: var(--brand-blue);
         cursor: pointer;
     }
     .note-collapse {
@@ -95,7 +95,7 @@
             <h1>Record Sale</h1>
         </div>
         <div class="btn-group">
-            <a href="<?= base_url('/sales') ?>" class="btn">Back to Sales</a>
+            <a href="<?= site_url('/sales') ?>" class="btn">Back to Sales</a>
         </div>
     </div>
 
@@ -113,7 +113,7 @@
         </div>
     <?php endif; ?>
 
-    <form action="<?= base_url('/sales') ?>" method="post" class="sale-form-stack">
+    <form action="<?= site_url('/sales') ?>" method="post" class="sale-form-stack">
         <?= csrf_field() ?>
 
         <div class="form-field">
@@ -224,5 +224,6 @@
 </script>
 
     </div>
+<?= view('partials/footer') ?>
 </body>
 </html>

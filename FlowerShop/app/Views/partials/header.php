@@ -5,12 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= esc($pageTitle ?? 'Mistelteinn POS') ?></title>
     <style>
+        :root {
+            --brand-blue: #1c8ff7;
+            --brand-sky: #80c2ff;
+            --brand-soft-blue: #9fc5e8;
+            --brand-pale-blue: #cfe2f3;
+            --brand-light-blue: #8bbdeb;
+        }
         * { box-sizing: border-box; }
         body {
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 20px;
-            background-color: #f4f7f6;
+            background-color: var(--brand-pale-blue);
             color: #333;
         }
         .page-wrapper {
@@ -20,18 +27,19 @@
 
         /* Consistent Navigation Bar */
         nav {
-            background: #2c3e50;
+            background: var(--brand-pale-blue);
             padding: 12px 20px;
             border-radius: 6px;
             margin-bottom: 20px;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--brand-light-blue);
             display: flex;
             align-items: center;
             flex-wrap: wrap;
             gap: 8px 22px;
         }
         nav a {
-            color: #ffffff;
+            color: #2c3e50;
             text-decoration: none;
             font-weight: bold;
             font-size: 15px;
@@ -40,7 +48,7 @@
         }
         nav a:hover,
         nav a.active {
-            color: #9fc5e8;
+            color: var(--brand-blue);
             text-decoration: underline;
         }
 
@@ -50,7 +58,7 @@
             border-radius: 8px;
             padding: 24px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-            border: 1px solid #e3e8ec;
+            border: 1px solid var(--brand-light-blue);
         }
         .page-header {
             display: flex;
@@ -91,8 +99,8 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            background: #2c3e50;
-            color: #ffffff;
+            background: var(--brand-sky);
+            color: #1e293b;
             padding: 9px 15px;
             border-radius: 5px;
             text-decoration: none;
@@ -105,33 +113,33 @@
             transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
         .btn:hover {
-            background: #1f2d3d;
-            color: #1c8ff7;
+            background: var(--brand-soft-blue);
+            color: #1e293b;
         }
         .btn-back {
-            background: #eef2f4;
+            background: var(--brand-pale-blue);
             color: #2c3e50;
-            border-color: #cfd8de;
+            border-color: var(--brand-light-blue);
         }
         .btn-back:hover {
-            background: #dfe6ea;
+            background: var(--brand-soft-blue);
             color: #2c3e50;
         }
         .btn-accent {
-            background: #1c8ff7;
-            color: #ffffff;
+            background: var(--brand-blue);
+            color: #102a43;
         }
         .btn-accent:hover {
-            background: #8bbdeb;
-            color: #ffffff;
+            background: var(--brand-sky);
+            color: #1e293b;
         }
         .btn-light {
-            background: #eef2f4;
+            background: var(--brand-pale-blue);
             color: #2c3e50;
-            border-color: #cfd8de;
+            border-color: var(--brand-light-blue);
         }
         .btn-light:hover {
-            background: #dfe6ea;
+            background: var(--brand-soft-blue);
             color: #2c3e50;
         }
         .btn-danger {
@@ -147,7 +155,7 @@
         .alert {
             background: #ffffff;
             border: 1px solid #e3e8ec;
-            border-left: 4px solid #1abc9c;
+            border-left: 4px solid var(--brand-blue);
             padding: 12px 16px;
             margin-bottom: 16px;
             border-radius: 5px;
@@ -168,13 +176,13 @@
             background: #ffffff;
         }
         th, td {
-            border: 1px solid #e1e6ea;
+            border: 1px solid var(--brand-light-blue);
             padding: 12px;
             text-align: left;
             vertical-align: middle;
         }
         th {
-            background-color: #f8f9fa;
+            background-color: var(--brand-pale-blue);
             color: #2c3e50;
             font-size: 14px;
         }
@@ -182,7 +190,7 @@
             background-color: #fafbfc;
         }
         tr:hover {
-            background-color: #f2f8f7;
+            background-color: #eff7ff;
         }
         .thumb-img {
             width: 52px;
@@ -190,7 +198,7 @@
             object-fit: cover;
             border-radius: 6px;
             border: 1px solid #d5dce0;
-            background: #f4f7f6;
+            background: var(--brand-pale-blue);
         }
         .avatar-img {
             width: 46px;
@@ -198,13 +206,13 @@
             object-fit: cover;
             border-radius: 50%;
             border: 1px solid #d5dce0;
-            background: #f4f7f6;
+            background: var(--brand-pale-blue);
         }
 
         /* Hero & Product Grid (Home) */
         .hero {
-            background: #2c3e50;
-            color: #ffffff;
+            background: var(--brand-pale-blue);
+            color: #2c3e50;
             border-radius: 8px;
             padding: 26px 24px;
             margin-bottom: 20px;
@@ -214,16 +222,16 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 16px;
-            border-bottom: 4px solid #1abc9c;
+            border-bottom: 4px solid var(--brand-blue);
         }
         .hero h1 {
-            color: #ffffff;
+            color: #2c3e50;
             font-size: 26px;
             margin-bottom: 6px;
         }
         .hero p {
             margin: 0;
-            color: #dce4e8;
+            color: #334155;
             font-size: 15px;
         }
         .product-grid {
@@ -274,7 +282,7 @@
         .product-price {
             font-size: 16px;
             font-weight: bold;
-            color: #16a085;
+            color: #2c3e50;
         }
         .badge {
             display: inline-block;
@@ -282,8 +290,8 @@
             border-radius: 999px;
             font-size: 12px;
             font-weight: bold;
-            background: #e6f7f4;
-            color: #0f766e;
+            background: var(--brand-pale-blue);
+            color: #2c3e50;
         }
         .badge-low {
             background: #fef3c7;
@@ -298,16 +306,81 @@
             padding: 28px 16px;
             color: #555;
         }
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        .site-footer {
+            max-width: 1100px;
+            margin: 24px auto 0;
+            padding: 20px 24px;
+            background: #ffffff;
+            border: 1px solid var(--brand-light-blue);
+            border-radius: 8px;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 14px;
+        }
+        .site-footer-brand strong {
+            color: #2c3e50;
+            font-size: 16px;
+        }
+        .site-footer-brand p,
+        .site-footer-copyright {
+            margin: 5px 0 0;
+        }
+        .site-footer nav {
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            display: flex;
+            gap: 8px 18px;
+            margin: 0;
+            padding: 0;
+        }
+        .site-footer nav a {
+            color: #2c3e50;
+            font-size: 14px;
+            padding: 0;
+        }
+        .site-footer nav a:hover {
+            color: var(--brand-blue);
+        }
+        .site-footer-copyright {
+            border-top: 1px solid var(--brand-pale-blue);
+            flex-basis: 100%;
+            font-size: 12px;
+            padding-top: 14px;
+        }
+        @media (max-width: 520px) {
+            .site-footer {
+                padding: 18px;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="page-wrapper">
         <nav>
-            <a href="<?= base_url('/') ?>" class="<?= uri_string() === '' ? 'active' : '' ?>">Home</a>
-            <a href="<?= base_url('/about') ?>" class="<?= url_is('about*') ? 'active' : '' ?>">About</a>
-            <a href="<?= base_url('/catalog') ?>" class="<?= url_is('catalog*') || url_is('cart*') ? 'active' : '' ?>">Catalog</a>
-            <a href="<?= base_url('/products') ?>" class="<?= url_is('products*') ? 'active' : '' ?>">Products</a>
-            <a href="<?= base_url('/sales') ?>" class="<?= url_is('sales*') ? 'active' : '' ?>">Sales</a>
-            <a href="<?= base_url('/customers') ?>" class="<?= url_is('customers*') ? 'active' : '' ?>">Customer Accounts</a>
-            <a href="<?= base_url('/users') ?>" class="<?= url_is('users*') ? 'active' : '' ?>">User Accounts</a>
+            <a href="<?= site_url('/') ?>" class="<?= uri_string() === '' ? 'active' : '' ?>">Home</a>
+            <a href="<?= site_url('/about') ?>" class="<?= url_is('about*') ? 'active' : '' ?>">About</a>
+            <a href="<?= site_url('/catalog') ?>" class="<?= url_is('catalog*') || url_is('cart*') ? 'active' : '' ?>">Catalog</a>
+            <a href="<?= site_url('/products') ?>" class="<?= url_is('products*') ? 'active' : '' ?>">Products</a>
+            <a href="<?= site_url('/sales') ?>" class="<?= url_is('sales*') ? 'active' : '' ?>">Sales</a>
+            <a href="<?= site_url('/customers') ?>" class="<?= url_is('customers*') ? 'active' : '' ?>">Customer Accounts</a>
+            <a href="<?= site_url('/users') ?>" class="<?= url_is('users*') ? 'active' : '' ?>">User Accounts</a>
+            <?php if (session()->get('logged_in')): ?>
+                <a href="<?= site_url('/logout') ?>">Logout</a>
+            <?php endif; ?>
         </nav>

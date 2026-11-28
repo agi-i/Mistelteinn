@@ -3,12 +3,12 @@ $isEdit     = !empty($product['id'] ?? null);
 $pageTitle  = $isEdit ? 'Edit Product - Mistelteinn' : 'Add Product - Mistelteinn';
 $heading    = $isEdit ? 'Edit Product' : 'Add Product';
 $formAction = $isEdit
-    ? base_url('/products/' . esc($product['id']))
-    : base_url('/products');
+    ? site_url('/products/' . esc($product['id']))
+    : site_url('/products');
 
 $currentImg = !empty($product['image'])
-    ? base_url('uploads/products/' . $product['image'])
-    : base_url('uploads/products/default-product.png');
+    ? site_url('uploads/products/' . $product['image'])
+    : site_url('uploads/products/default-product.png');
 ?>
 
 <?= view('partials/header', ['pageTitle' => $pageTitle]) ?>
@@ -40,8 +40,8 @@ $currentImg = !empty($product['image'])
     }
     .form-control:focus {
         outline: none;
-        border-color: #1abc9c;
-        box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.15);
+        border-color: var(--brand-blue);
+        box-shadow: 0 0 0 3px rgba(28, 143, 247, 0.15);
     }
     .file-box {
         background: #f8fafc;
@@ -159,11 +159,12 @@ $currentImg = !empty($product['image'])
 
         <div class="form-actions">
             <button type="submit" class="btn btn-accent">Save Product</button>
-            <a href="<?= base_url('/products') ?>" class="btn btn-light">Cancel</a>
+            <a href="<?= site_url('/products') ?>" class="btn btn-light">Cancel</a>
         </div>
     </form>
 </div>
 
     </div>
+<?= view('partials/footer') ?>
 </body>
 </html>

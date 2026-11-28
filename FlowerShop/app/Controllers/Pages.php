@@ -10,12 +10,12 @@ class Pages extends BaseController
     public function index()
     {
         $productModel = new ProductModel();
-        $products     = $productModel->orderBy('id', 'DESC')->findAll();
+        $products     = $productModel->orderBy('id', 'DESC')->findAll(4);
 
         foreach ($products as &$product) {
             $product['image_url'] = !empty($product['image'])
-                ? base_url('uploads/products/' . $product['image'])
-                : base_url('uploads/products/default-product.png');
+                ? site_url('uploads/products/' . $product['image'])
+                : site_url('uploads/products/default-product.png');
         }
         unset($product);
 
@@ -120,7 +120,7 @@ class Pages extends BaseController
 
         foreach ($candidates as $relPath) {
             if (is_file(FCPATH . $relPath)) {
-                return base_url($relPath);
+                return site_url($relPath);
             }
         }
 
